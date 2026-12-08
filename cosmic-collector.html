@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-119Q5KR1LE"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-119Q5KR1LE');
+    </script>
+    <!-- Hotjar Tracking Code for https://www.infinityloop.cz -->
+    <script>
+        (function(h,o,t,j,a,r){
+            h.hj=h.hj||function(){(h.hj.q=h.hj.q||[]).push(arguments)};
+            h._hjSettings={hjid:6425629,hjsv:6};
+            a=o.getElementsByTagName('head')[0];
+            r=o.createElement('script');r.async=1;
+            r.src=t+h._hjSettings.hjid+j+h._hjSettings.hjsv;
+            a.appendChild(r);
+        })(window,document,'https://static.hotjar.com/c/hotjar-','.js?sv=');
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- SEO Meta Tags -->
+    <title>Infinityloop - Cosmic Collector | Vzrušující vesmírná hra</title>
+    <meta name="description" content="Zahrajte si Cosmic Collector - vzrušující vesmírnou hru, kde sbíráte kosmické prvky a vyhýbáte se překážkám. Vytvořeno společností Infinityloop.">
+    <meta name="keywords" content="Infinity Loop, Cosmic Collector, vesmírná hra, online hra, webová hra, arkáda, kosmický sběrač">
+    <meta name="author" content="Infinityloop">
+    
+    <!-- Kanonická URL -->
+    <link rel="canonical" href="https://www.infinityloop.cz/cosmic-collector.html">
+    
+    <!-- Robot kontrola -->
+    <meta name="robots" content="index, follow">
+    
+    <!-- Open Graph Meta Tags pro sdílení na sociálních sítích -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Infinityloop - Cosmic Collector | Vzrušující vesmírná hra">
+    <meta property="og:description" content="Zábavná vesmírná hra, kde sbíráte kosmické prvky a vyhýbáte se překážkám. Otestujte své reflexy a dosáhněte nejvyššího skóre!">
+    <meta property="og:url" content="https://www.infinityloop.cz/cosmic-collector.html">
+    <meta property="og:image" content="https://www.infinityloop.cz/og-image.png">
+    <meta property="og:site_name" content="Infinityloop">
+    
+    <!-- Twitter Card data -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Infinityloop - Cosmic Collector | Vzrušující vesmírná hra">
+    <meta name="twitter:description" content="Zábavná vesmírná hra, kde sbíráte kosmické prvky a vyhýbáte se překážkám. Otestujte své reflexy a dosáhněte nejvyššího skóre!">
+    <meta name="twitter:image" content="https://www.infinityloop.cz/og-image.png">
+    
+    <!-- Favicon -->
+    <link rel="shortcut icon" href="favicon.png" type="image/png">
+    <link rel="icon" href="favicon.png" type="image/png">
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+    
+    <!-- Strukturovaná data (Schema.org) pro Rich Snippets -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Infinityloop - Cosmic Collector",
+      "description": "Zábavná vesmírná hra, kde sbíráte kosmické prvky a vyhýbáte se překážkám. Otestujte své reflexy a dosáhněte nejvyššího skóre!",
+      "applicationCategory": "Game",
+      "genre": "Arcade",
+      "operatingSystem": "Windows, macOS, Linux, Android, iOS",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "CZK"
+      },
+      "author": {
+        "@type": "Organization",
+        "name": "Infinityloop",
+        "description": "simple websites and applications"
+      }
+    }
+    </script>
+</head>
+<body>
+    <a href="./" class="game-switch" style="position:fixed;left:16px;bottom:16px;z-index:1000;font:700 13px Orbitron,sans-serif;color:#00ffff;background:rgba(0,0,0,.7);border:1px solid rgba(0,255,255,.5);border-radius:10px;padding:12px 16px;text-decoration:none;letter-spacing:1px">&larr; New game: INFINITRON</a>
+    <div class="hero">
+        <div class="stars"></div>
+        <div class="shooting-stars"></div>
+        <div class="nebula"></div>
+        <div class="cosmic-grid"></div>
+        
+        <nav>
+            <div class="logo">
+                <div class="orbit-container">
+                    <img src="logo.png" alt="Infinity Loop Logo" class="logo-image">
+                    <div class="orbit">
+                        <div class="satellite"></div>
+                    </div>
+                </div>
+                <div class="logo-text">
+                    <span class="glitch-text">Infinityloop</span>
+                </div>
+                <span class="subtitle">simple websites and applications</span>
+            </div>
+            <div class="score-container">
+                <span class="neon-text">Score: <span id="score">0</span></span>
+                <br>
+                <span class="neon-text">High Score: <span id="highScore">0</span></span>
+            </div>
+        </nav>
+        
+        <div class="game-container">
+            <div id="player" class="player"></div>
+        </div>
+
+        <div class="glass-container game-menu">
+            <div class="scanner-line"></div>
+            <h1 class="cyber-glitch">Cosmic Collector</h1>
+            <p class="neon-text">Collect cosmic elements, avoid obstacles</p>
+            <p class="neon-text instructions">Use arrow keys or WASD to move</p>
+            <button class="cta-button" id="startGame">
+                <span class="btn-glitch">Initialize Game</span>
+                <div class="btn-scanner"></div>
+            </button>
+        </div>
+
+        <div class="glass-container game-over hidden">
+            <div class="scanner-line"></div>
+            <h2 class="cyber-glitch">Game Over</h2>
+            <p class="neon-text">Final Score: <span id="finalScore">0</span></p>
+            <p class="neon-text">High Score: <span id="finalHighScore">0</span></p>
+            <p class="new-record neon-text hidden">New Record! 🏆</p>
+            <button class="cta-button" id="restartGame">
+                <span class="btn-glitch">Restart Mission</span>
+                <div class="btn-scanner"></div>
+            </button>
+        </div>
+    </div>
+    <script src="sounds.js"></script>
+    <script src="game.js"></script>
+    <div class="power-up-indicator hidden">
+        <span class="power-up-name"></span>
+        <div class="power-up-timer"></div>
+    </div>
+</body>
+</html>
