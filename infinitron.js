@@ -66,7 +66,7 @@ const lobeOf=t=>(((t+Math.PI/2)%TAU+TAU)%TAU)<Math.PI?1:0; // 1 = right lobe, 0 
 
 /* ---------- audio + haptics ---------- */
 let AC=null,master=null,muted=false,nb=null;
-function au(){if(AC){AC.state==='suspended'&&AC.resume();return}try{AC=new(window.AudioContext||window.webkitAudioContext)();master=AC.createGain();master.gain.value=.3;master.connect(AC.destination)}catch(e){AC=null}}
+function au(){if(AC){AC.state!=='running'&&AC.resume();return}try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}try{AC=new(window.AudioContext||window.webkitAudioContext)();master=AC.createGain();master.gain.value=.3;master.connect(AC.destination);const s=AC.createBufferSource();s.buffer=AC.createBuffer(1,1,22050);s.connect(AC.destination);s.start(0);AC.resume()}catch(e){AC=null}}
 function tone(f,d,ty='square',v=.15,sl=0,dl=0){if(!AC||muted)return;const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime+dl;o.type=ty;o.frequency.setValueAtTime(f,t);if(sl)o.frequency.exponentialRampToValueAtTime(Math.max(20,f*sl),t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(master);o.start(t);o.stop(t+d+.02)}
 function noise(d,v,f){if(!AC||muted)return;if(!nb){nb=AC.createBuffer(1,AC.sampleRate,AC.sampleRate);const a=nb.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=Math.random()*2-1}const s=AC.createBufferSource(),fl=AC.createBiquadFilter(),g=AC.createGain(),t=AC.currentTime;s.buffer=nb;fl.type='lowpass';fl.frequency.setValueAtTime(f,t);fl.frequency.exponentialRampToValueAtTime(60,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);s.connect(fl);fl.connect(g);g.connect(master);s.start(t,Math.random()*.4);s.stop(t+d+.02)}
 let shotN=0;
@@ -117,6 +117,7 @@ stage.addEventListener('pointerup',pend);stage.addEventListener('pointercancel',
 stage.addEventListener('contextmenu',e=>e.preventDefault());
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&G&&!paused&&st!=='attract'&&st!=='entry')togglePause()});
 function togglePause(){paused=!paused;const b=$('pauseBtn');if(b)b.setAttribute('aria-label',paused?'Resume':'Pause')}
+for(const t of ['touchend','pointerup','click'])addEventListener(t,au,{passive:true});
 function toggleMute(){muted=!muted;const b=$('mute')||$('muteBtn');if(b)b.classList.toggle('off',muted)}
 for(const b of document.querySelectorAll('[data-k]')){const k=b.dataset.k;
   const dn=e=>{e.preventDefault();e.stopPropagation();au();b.classList.add('on');if(st==='entry'){entryKey={u:'ArrowUp',d:'ArrowDown',l:'ArrowLeft',r:'ArrowRight',out:'Enter',start:'Enter',inw:'ArrowRight',pulse:'Enter'}[k];return}
