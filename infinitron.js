@@ -6,6 +6,7 @@ const C={blue:'#2d7bff',cyan:'#00D4FF',pink:'#FF2D87',orange:'#FF6B00',yellow:'#
 const ACTCOL=['#2d7bff','#00c48a','#9b5cff'],ROMAN=['I','II','III'],ACTNAME=['BOOT','NETWORK','KERNEL'];
 const rnd=(a,b)=>a+Math.random()*(b-a),clamp=(v,a,b)=>v<a?a:v>b?b:v,$=id=>document.getElementById(id);
 let BIG=APP||(window.matchMedia&&matchMedia('(pointer:coarse)').matches);
+const ZS=BIG?1.35:1,ZL=BIG?1.4:1; /* phones: bigger sprites and thicker lines */
 
 /* ---------- vector font ---------- */
 const F={A:['0602204246','0343'],B:['06003041423303','3344453606'],C:['40000646'],D:['00304244360600'],E:['40000646','0333'],F:['400006','0333'],G:['41400006464323'],H:['0006','4046','0343'],I:['0040','2026','0646'],J:['40460604'],K:['0006','400346'],L:['000646'],M:['0600234046'],N:['06004640'],O:['0040460600'],P:['0600404303'],Q:['0040460600','2446'],R:['0600404303','1346'],S:['400003434606'],T:['0040','2026'],U:['00064640'],V:['002640'],W:['0006234640'],X:['0046','4006'],Y:['002340','2326'],Z:['00400646'],
@@ -54,9 +55,9 @@ function resize(){const r=disp.getBoundingClientRect(),dpr=Math.min(2,window.dev
   const g=o.createRadialGradient(dw/2,dh/2,dh*.35,dw/2,dh/2,dw*.75);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.6)');o.fillStyle=g;o.fillRect(0,0,dw,dh)}
 new ResizeObserver(resize).observe(disp);
 
-function vs(col,lw=2){B.strokeStyle=col;B.lineWidth=lw;B.stroke();B.strokeStyle='rgba(255,255,255,.45)';B.lineWidth=lw*.4;B.stroke()}
-function shape(sh,x,y,a,s,col,lw=2){B.save();B.translate(x,y);B.rotate(a);B.scale(s,s);B.beginPath();for(const p of sh){p.forEach((v,i)=>i?B.lineTo(v[0],v[1]):B.moveTo(v[0],v[1]));B.closePath()}B.restore();vs(col,lw)}
-function vt(str,x,y,h,col,al='l',lw){if(BIG&&h<18)h=18;str=String(str).toUpperCase();const s=h/6,adv=6*s,w=str.length*adv-2*s;let x0=al==='c'?x-w/2:al==='r'?x-w:x;B.beginPath();
+function vs(col,lw=2){lw*=ZL;B.strokeStyle=col;B.lineWidth=lw;B.stroke();B.strokeStyle='rgba(255,255,255,.45)';B.lineWidth=lw*.4;B.stroke()}
+function shape(sh,x,y,a,s,col,lw=2){s*=ZS;B.save();B.translate(x,y);B.rotate(a);B.scale(s,s);B.beginPath();for(const p of sh){p.forEach((v,i)=>i?B.lineTo(v[0],v[1]):B.moveTo(v[0],v[1]));B.closePath()}B.restore();vs(col,lw)}
+function vt(str,x,y,h,col,al='l',lw){if(BIG&&h<20)h=20;str=String(str).toUpperCase();const s=h/6,adv=6*s,w=str.length*adv-2*s;let x0=al==='c'?x-w/2:al==='r'?x-w:x;B.beginPath();
   for(let i=0;i<str.length;i++){const g=F[str[i]];if(!g)continue;for(const p of g)p.forEach((v,k)=>{const px=x0+i*adv+v[0]*s,py=y+v[1]*s;k?B.lineTo(px,py):B.moveTo(px,py)})}vs(col,lw||Math.max(1.6,h/9))}
 const lem=t=>{const s=Math.sin(t),c=Math.cos(t),d=1+s*s;return{x:CX+A*c/d,y:CY+A*s*c/d}};
 function tan(t){const a=lem(t-.002),b=lem(t+.002),dx=b.x-a.x,dy=b.y-a.y,l=Math.hypot(dx,dy)||1;return{x:dx/l,y:dy/l,sp:l/.004}}
@@ -149,7 +150,7 @@ function gameOver(m){st='over';stT=0;G.msg=m;G.pulse.on=false}
 function addScore(n,raw){if(!raw)n*=(L().score||1);G.score+=n;if(G.score>=G.next){G.next+=30000;G.lives=Math.min(6,G.lives+1);sfx.life();txt.push({x:G.pl.x,y:G.pl.y-30,s:'EXTRA DEBUG',c:C.yellow,l:1.5})}}
 
 function edgePoint(){const s=Math.floor(rnd(0,4));return s===0?{x:rnd(40,LW-40),y:-20}:s===1?{x:rnd(40,LW-40),y:LH+20}:s===2?{x:-20,y:rnd(80,LH-40)}:{x:LW+20,y:rnd(80,LH-40)}}
-function mk(k,x,y){const d=E[k];return{k,x,y,vx:0,vy:0,a:rnd(0,TAU),va:rnd(-3,3),hp:d.hp,r:d.r,sc:d.sc,col:d.col,sp:d.sp*dif(),core:x<CX?0:1,t:rnd(0,5),fl:0,safe:0,jt:rnd(1,1.6)}}
+function mk(k,x,y){const d=E[k];return{k,x,y,vx:0,vy:0,a:rnd(0,TAU),va:rnd(-3,3),hp:d.hp,r:d.r*ZS,sc:d.sc,col:d.col,sp:d.sp*dif(),core:x<CX?0:1,t:rnd(0,5),fl:0,safe:0,jt:rnd(1,1.6)}}
 function pickType(pool){let x=Math.random();for(const t in pool){x-=pool[t];if(x<=0)return t}return'spiker'}
 function spawn(){const Lf=G.left,tot=Lf.n+Lf.bomb+Lf.worm;if(tot<=0)return;let r=Math.random()*tot;const p=edgePoint(),l=L();
   if(r<Lf.bomb){Lf.bomb--;const e=mk('bomber',0,0);e.th=Math.random()<.5?Math.PI:0;e.w=e.th?.32:-.32;e.cd=2;e.life=16;e.x=CX+430*Math.cos(e.th);e.y=CY-20+290*Math.sin(e.th);G.en.push(e);burstDots(e.x,e.y,C.cyan,20);return}
