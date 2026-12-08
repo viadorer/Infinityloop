@@ -382,7 +382,7 @@ function draw(t){B.setTransform(1,0,0,1,0,0);B.globalCompositeOperation='copy';B
 let last=performance.now();
 function frame(now){const dt=Math.min(.033,(now-last)/1000);last=now;tick(dt);draw(now/1000);requestAnimationFrame(frame)}
 requestAnimationFrame(frame);
-window.INFINITRON={SH,E};
+window.INFINITRON={SH,E,pause(v){if(G&&st!=='attract'&&st!=='entry'&&paused!==!!v)togglePause()}};
 if(window.INF_DEBUG)window.__inf={get st(){return st},get G(){return G},tick,draw,IN,lem,tan,placePlayer,setReq:(a,b)=>{startReq=a;pulseReq=b},set steer(v){steer=v;touchMode=!!v},LV};
 try{const SB=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.StatusBar;SB&&SB.hide()}catch(e){}
 })();
