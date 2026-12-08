@@ -101,6 +101,11 @@ a{color:var(--cyan)}
 .switch a{font:600 15px Outfit,sans-serif;color:var(--mute);text-decoration:none;padding:10px 16px;border-radius:999px;border:1px solid var(--line);min-height:44px;display:inline-flex;align-items:center}
 .switch a[aria-current]{color:#0b0712;background:var(--cyan);border-color:var(--cyan)}
 .switch a:hover:not([aria-current]){color:var(--ink);border-color:var(--mute)}
+.getapp{display:flex;justify-content:center;align-items:center;gap:14px 18px;flex-wrap:wrap;padding:0 16px 34px;text-align:center}
+.getapp a{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:12px 22px;border-radius:999px;background:var(--green);color:#04130a;font:800 16px Outfit,sans-serif;text-decoration:none;box-shadow:0 0 24px rgba(0,200,83,.35)}
+.getapp a:hover{filter:brightness(1.1)}.getapp a:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+.getapp svg{width:22px;height:22px}
+.getapp p{margin:0;color:var(--mute);font-size:14px;max-width:46ch}
 footer{padding:28px max(5vw,16px);color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
 @media(max-width:600px){.legend{order:3}.ab button{width:54px;height:54px}}
 </style>
@@ -130,6 +135,11 @@ footer{padding:28px max(5vw,16px);color:var(--mute);font-size:14px;border-top:1p
       </div>
     </div>
   </div>
+</div>
+
+<div class="getapp" id="android">
+  <a href="https://github.com/viadorer/Infinityloop/releases/latest/download/infinitron.apk" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Download for Android (APK, 13 MB)</a>
+  <p>Full screen, offline, one-thumb controls. After downloading, allow installs from your browser when Android asks.</p>
 </div>
 
 <section class="band" id="story"><div class="in">
@@ -176,7 +186,7 @@ footer{padding:28px max(5vw,16px);color:var(--mute);font-size:14px;border-top:1p
     <div class="tile"><h3>Arcade rituals</h3><p>Attract mode cycles title, story, roster and high scores. The high-score table takes three initials.</p></div>
   </div>
 </div></section>
-<footer>Infinitron by Infinityloop · simple websites and applications. Drawn and voiced entirely in code. Best played on a computer or a phone held sideways. Prefer the original? Play <a href="cosmic-collector.html">Cosmic Collector</a>.</footer>
+<footer>Infinitron by Infinityloop · simple websites and applications. Drawn and voiced entirely in code. Best played on a computer or a phone held sideways. On Android? <a href="https://github.com/viadorer/Infinityloop/releases/latest/download/infinitron.apk" download>Get the app (APK)</a>. Prefer the original? Play <a href="cosmic-collector.html">Cosmic Collector</a>.</footer>
 
 <script src="infinitron.js"></script>
 <script>
